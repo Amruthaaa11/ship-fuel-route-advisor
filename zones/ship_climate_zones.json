@@ -1,0 +1,68 @@
+{
+  "_note": "STARTER FILE. Zones are approximate and drawn from general Indian Ocean seasonal climatology (monsoon swell, cyclone seasons, sheltered waters). They are NOT from an official dataset. Edit them or replace them with your own ship climate data. Format: color = red (avoid) or green (favourable); polygon = [[lat, lon], ...] or bbox = [lat_min, lat_max, lon_min, lon_max]; months = optional list 1-12 (zone applies only in those months). Where zones overlap, red wins.",
+  "zones": [
+    {
+      "name": "Arabian Sea SW monsoon (rough, high swell)",
+      "color": "red",
+      "months": [6, 7, 8, 9],
+      "polygon": [[8, 55], [8, 70], [18, 70], [20, 64], [20, 55]]
+    },
+    {
+      "name": "Arabian Sea cyclone season",
+      "color": "red",
+      "months": [5, 6, 10, 11],
+      "polygon": [[10, 60], [10, 72], [21, 71], [21, 60]]
+    },
+    {
+      "name": "Bay of Bengal cyclone season (post-monsoon)",
+      "color": "red",
+      "months": [10, 11, 12],
+      "polygon": [[9, 82], [9, 92], [17, 92], [17, 83]]
+    },
+    {
+      "name": "Bay of Bengal cyclone season (pre-monsoon)",
+      "color": "red",
+      "months": [4, 5],
+      "polygon": [[9, 82], [9, 92], [17, 92], [17, 83]]
+    },
+    {
+      "name": "Bay of Bengal SW monsoon (rough)",
+      "color": "red",
+      "months": [6, 7, 8, 9],
+      "polygon": [[8, 84], [8, 96], [18, 94], [18, 85]]
+    },
+    {
+      "name": "Southern Sri Lanka / equatorial SW monsoon swell",
+      "color": "red",
+      "months": [6, 7, 8, 9],
+      "bbox": [4, 8, 76, 84]
+    },
+    {
+      "name": "Strait of Malacca and Andaman Sea (sheltered)",
+      "color": "green",
+      "bbox": [1, 8, 94, 104]
+    },
+    {
+      "name": "Gulf of Mannar and Palk Strait (sheltered)",
+      "color": "green",
+      "bbox": [6, 10, 77, 80.5]
+    },
+    {
+      "name": "Persian Gulf (sheltered)",
+      "color": "green",
+      "bbox": [24, 27.5, 50.5, 56.5]
+    },
+    {
+      "name": "Arabian Sea NE monsoon (calm)",
+      "color": "green",
+      "months": [12, 1, 2],
+      "bbox": [8, 22, 58, 73]
+    },
+    {
+      "name": "Bay of Bengal NE monsoon (calm)",
+      "color": "green",
+      "months": [1, 2, 3],
+      "bbox": [5, 18, 82, 95]
+    }
+  ]
+}
