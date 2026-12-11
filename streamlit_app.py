@@ -47,7 +47,14 @@ speed = st.sidebar.slider("Planned Cruising Speed (knots)", min_value=8.0, max_v
 cargo = st.sidebar.number_input("Cargo Payload (Metric Tons)", min_value=0, max_value=72000, value=65000, step=1000)
 draft = st.sidebar.slider("Mean Departure Draft (meters)", min_value=10.0, max_value=14.5, value=14.0, step=0.1)
 wind  = st.sidebar.slider("Effective Wind Vector (knots, +Headwind, -Tailwind)", min_value=-20.0, max_value=25.0, value=2.0, step=1.0)
-
+st.sidebar.subheader("Route Planning Options")
+zone_mode=st.sidebar.selectbox(
+    "Zone File",
+    [
+        "Open-Meteo Climate Zones",
+        "Test Storm Route"
+    ]
+)
 # --- ARCHIMEDES HYDROSTATIC GUARDRAIL ---
 expected_draft = 10.7 + (np.clip(cargo, 0, 70000) / 70000.0) * 3.5
 tolerance = 0.8
@@ -72,11 +79,11 @@ with tab1:
         st.subheader("Stage 1: Pre-Departure Ballast & Speed Advisory")
         origin_port = st.sidebar.selectbox(
             "Origin Port",
-            ["Singapore", "Chennai", "Mumbai (JNPT)", "Kochi", "Colombo","Visakhapatnam","Tuticorin","Mundra","Port Klang","JabelAli"]
+            ["Singapore", "Chennai", "Mumbai (JNPT)", "Kochi", "Colombo","Visakhapatnam","Tuticorin","Mundra","Port Klang","Jebel Ali"]
 )
         destination_port= st.sidebar.selectbox(
             "Destination Port",
-            ["Chennai", "Mumbai (JNPT)", "Kochi", "Colombo","Visakhapatnam","Tuticorin","Mundra","Singapore", "Port Klang","JabelAli"]
+            ["Chennai", "Mumbai (JNPT)", "Kochi", "Colombo","Visakhapatnam","Tuticorin","Mundra","Singapore", "Port Klang","Jebel Ali"]
 )
         # Grid calculation
         speeds = np.arange(9.0, 14.6, 0.5)
@@ -177,7 +184,8 @@ with tab1:
             speed=speed,
             draft=draft,
             cargo=cargo,
-            departure=datetime.now() + timedelta(days=1)
+            departure=datetime.now() + timedelta(days=1),
+            zone_mode=zone_mode
 )
 
 # ==============================================================================
@@ -217,7 +225,7 @@ with tab2:
 
         try:
 
-            fig,route_result = generate_route_figure(origin=origin_port,destination=destination_port,speed=speed,draft=draft,cargo=cargo,departure=datetime.now()+timedelta(days=1))
+            fig,route_result = generate_route_figure(origin=origin_port,destination=destination_port,speed=speed,draft=draft,cargo=cargo,departure=datetime.now()+timedelta(days=1),zone_mode=zone_mode)
 
             st.pyplot(fig)
 

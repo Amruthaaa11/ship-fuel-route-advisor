@@ -1176,6 +1176,7 @@ def generate_route_figure(
     draft,
     cargo,
     departure,
+    zone_mode,
     fuel_price=600
 ):
     req = SimpleNamespace(
@@ -1190,7 +1191,11 @@ def generate_route_figure(
 
     weather = OpenMeteoProvider()
     fuel_model = FuelModel.auto()
-    zones = ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\climate_zones_openmeteo.json")
+    if zone_mode =="Test Storm Route":
+        zones=ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\test_storm_direct_route.json")
+
+    else:
+        zones=ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\climate_zones_openmeteo.json")
 
     result = plan_routes(
         req,
