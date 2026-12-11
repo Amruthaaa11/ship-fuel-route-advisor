@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import os
-from route_planner_app import generate_route_figure
+from route_planner_app import (generate_route_figure,capture_snapshot)
 from datetime import datetime,timedelta
 
 # --- PAGE CONFIGURATION ---
@@ -55,6 +55,13 @@ zone_mode=st.sidebar.selectbox(
         "Test Storm Route"
     ]
 )
+use_cached_weather=st.sidebar.checkbox(
+    "Use Cached Weather",
+    value=False
+)
+if st.sidebar.button("Capture Weather Snapshot"):
+    capture_snapshot()
+    st.sidebar.success("Weather snapshot saved")
 # --- ARCHIMEDES HYDROSTATIC GUARDRAIL ---
 expected_draft = 10.7 + (np.clip(cargo, 0, 70000) / 70000.0) * 3.5
 tolerance = 0.8
@@ -185,7 +192,8 @@ with tab1:
             draft=draft,
             cargo=cargo,
             departure=datetime.now() + timedelta(days=1),
-            zone_mode=zone_mode
+            zone_mode=zone_mode,
+            use_cached_weather=use_cached_weather
 )
 
 # ==============================================================================
@@ -225,7 +233,7 @@ with tab2:
 
         try:
 
-            fig,route_result = generate_route_figure(origin=origin_port,destination=destination_port,speed=speed,draft=draft,cargo=cargo,departure=datetime.now()+timedelta(days=1),zone_mode=zone_mode)
+            fig,route_result = generate_route_figure(origin=origin_port,destination=destination_port,speed=speed,draft=draft,cargo=cargo,departure=datetime.now()+timedelta(days=1),zone_mode=zone_mode,use_cached_weather=use_cached_weather)
 
             st.pyplot(fig)
 

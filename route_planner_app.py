@@ -1177,25 +1177,49 @@ def generate_route_figure(
     cargo,
     departure,
     zone_mode,
+    use_cached_weather,
     fuel_price=600
 ):
     req = SimpleNamespace(
-        origin=origin,
-        destination=destination,
-        departure=departure,
-        speed=speed,
-        draft=draft,
-        cargo=cargo,
-        fuel_price=fuel_price
-    )
-
-    weather = OpenMeteoProvider()
+            origin=origin,
+            destination=destination,
+            departure=departure,
+            speed=speed,
+            draft=draft,
+            cargo=cargo,
+            fuel_price=fuel_price
+        )
     fuel_model = FuelModel.auto()
     if zone_mode =="Test Storm Route":
-        zones=ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\test_storm_direct_route.json")
-
+            zones=ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\test_storm_direct_route.json")
+    
     else:
-        zones=ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\climate_zones_openmeteo.json")
+            zones=ClimateZones.load(r"C:\Users\amrut\OneDrive\Desktop\ship-fuel-route-advisor\zones\climate_zones_openmeteo.json")
+    if use_cached_weather:
+        weather=SnapshotWeatherProvider()
+        result=plan_routes(
+            req,
+            weather,
+            fuel_model,
+            zones=zones
+)
+    else:
+        try:
+            weather=OpenMeteoProvider()
+            result=plan_routes(
+                req,
+                weather,
+                fuel_model,
+                zones=zones
+            )
+        except WeatherError:
+            weather=SnapshotWeatherProvider()
+            result=plan_routes(
+                req,
+                weather,
+                fuel_model,
+                zones=zones
+            )
 
     result = plan_routes(
         req,
